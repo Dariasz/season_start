@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Race Countdown</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  min-height:100vh; display:flex; align-items:center; justify-content:center;
+  font-family:Arial,sans-serif; color:white; overflow:hidden;
+  background: radial-gradient(ellipse at 50% 45%, #38100e 0%, transparent 55%),
+              linear-gradient(135deg,#080808,#171717 55%,#090909);
+}
+body::before {
+  content:""; position:absolute; inset:-50%;
+  background:repeating-linear-gradient(115deg,transparent 0px,transparent 100px,
+              rgba(255,255,255,.025) 102px,transparent 105px);
+  animation:speed 12s linear infinite;
+}
+@keyframes speed { from { transform:translateX(-100px); } to { transform:translateX(100px); } }
+.content { position:relative; z-index:2; width:90%; max-width:900px; text-align:center; padding:50px 20px; }
+.tag { color:#ff3030; letter-spacing:7px; font-size:13px; font-weight:bold; margin-bottom:25px; }
+h1 { font-size:clamp(42px,8vw,85px); font-weight:1000; font-style:italic; letter-spacing:-3px; text-transform:uppercase; text-shadow:4px 5px 0 #8e1010; }
+h1 span { color:#ff2929; }
+.subtitle { margin-top:15px; color:#aaa; letter-spacing:4px; font-size:13px; }
+.timer { display:grid; grid-template-columns:repeat(4,1fr); gap:15px; margin-top:65px; }
+.unit { background:linear-gradient(145deg,#222,#101010); border:1px solid #393939; border-bottom:4px solid #e52525; padding:30px 10px; box-shadow:0 10px 35px #0008; }
+.number { font-size:clamp(35px,7vw,65px); font-weight:900; font-variant-numeric:tabular-nums; }
+.label { color:#999; font-size:11px; letter-spacing:3px; margin-top:12px; }
+.date { margin-top:40px; color:#ff3535; font-size:14px; letter-spacing:5px; font-weight:bold; }
+.flag { margin:50px auto 0; width:110px; height:24px; background:conic-gradient(#fff 25%,#171717 0 50%,#fff 0 75%,#171717 0); background-size:24px 24px; transform:skewX(-20deg); }
+.footer { margin-top:35px; font-size:10px; color:#555; letter-spacing:4px; }
+@media(max-width:550px) {
+  .timer { grid-template-columns:repeat(2,1fr); gap:10px; }
+  .unit { padding:22px 5px; }
+  .content { padding:25px 10px; }
+  .tag { letter-spacing:4px; }
+}
+</style>
+</head>
+<body>
+<div class="content">
+  <div class="tag">🏁 THE COUNTDOWN HAS BEGUN</div>
+  <h1>READY <span>TO</span><br>RACE?</h1>
+  <div class="subtitle">SOMETHING BIG IS COMING</div>
+  <div class="timer">
+    <div class="unit"><div class="number" id="days">000</div><div class="label">DNI</div></div>
+    <div class="unit"><div class="number" id="hours">00</div><div class="label">GODZIN</div></div>
+    <div class="unit"><div class="number" id="minutes">00</div><div class="label">MINUT</div></div>
+    <div class="unit"><div class="number" id="seconds">00</div><div class="label">SEKUND</div></div>
+  </div>
+  <div class="date">13 / 03 / 2027</div>
+  <div class="flag"></div>
+  <div class="footer">NO LIMITS • FULL SPEED • ONE DATE</div>
+</div>
+<script>
+const target = new Date(2027, 2, 13, 0, 0, 0).getTime();
+function updateTimer() {
+  const diff = Math.max(0, target - Date.now());
+  const days = Math.floor(diff / 86400000);
+  const hours = Math.floor((diff % 86400000) / 3600000);
+  const minutes = Math.floor((diff % 3600000) / 60000);
+  const seconds = Math.floor((diff % 60000) / 1000);
+  document.getElementById("days").textContent = String(days).padStart(3,"0");
+  document.getElementById("hours").textContent = String(hours).padStart(2,"0");
+  document.getElementById("minutes").textContent = String(minutes).padStart(2,"0");
+  document.getElementById("seconds").textContent = String(seconds).padStart(2,"0");
+}
+updateTimer();
+setInterval(updateTimer,1000);
+</script>
+</body>
+</html>
